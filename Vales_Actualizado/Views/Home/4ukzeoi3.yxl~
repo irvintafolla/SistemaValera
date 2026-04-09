@@ -1,0 +1,190 @@
+﻿@using System.Data
+@{
+    ViewBag.Title = "Sistema";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">    
+    <link rel="shortcut icon" type="x-icon" href="~/Content/Images/Iconoshort.png">
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <link rel="stylesheet" href="~/Content/loading.css" />      
+</head>
+
+<body>
+    <h2 class="text-center" id="titulo">Sistema de valeras</h2>
+    <div class="container" id="upload1">
+        <div class="col-md-6">
+            <h4>Cargar Excel de la valera </h4>
+            <form method="post" action="@Url.Action("Upload", "Excel" )" enctype="multipart/form-data">
+                <div class="form-group">                    
+                    <input type="file" name="files" id="files" class="form-control" value="Selecciona tu archivo" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" required>
+                    <button type="submit" class="btn btn-primary">Cargar</button>
+                </div>                
+            </form>
+        </div>
+    </div>
+
+    <div class="w-25 float-end">
+        <img class="img-fluid" src="~/Content/Images/Facturas.png" />
+    </div>
+
+
+    @*Mantiene el contenido centrado y con margenes adecuados*@
+    <div class="container">
+        @*Crea una fila que contenga los formularios*@
+        <div class="row mt-4">
+            <!-- Formulario de Selección de Rango de Fechas -->
+            @*Divide la fila en 2 columnas iguales de 6 unidades cada una (en un sistema de 12 columnas). Esto hace que ambos formuarios esten uno al lado del otro.*@
+            <div class="col-md-6" id="buttonFechas">
+                <h4>Seleccionar rango de fechas</h4>
+                <form method="post" action="@Url.Action("CreateTempTable", "Excel")">
+                    <div class="form-group">
+                        <label for="startDate">Fecha de Inicio:</label>
+                        <input type="date" name="startDate" id="startDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">Fecha Fin:</label>
+                        <input type="date" name="endDate" id="endDate" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cargar rango de fechas</button>
+                </form>
+            </div>
+
+            <!-- Formulario de Carga de Excel -->
+            <div class="col-md-6" id="buttonExcel">
+                <h4>Cargar Excel del banco</h4>
+                <br />
+                <form method="post" action="@Url.Action("UploadExcel", "Excel")" enctype="multipart/form-data">
+                    <div class="form-group">                        
+                        <input type="file" name="files" id="files" class="form-control" value="Selecciona tu archivo" accept=".CSV, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" required>
+                    </div>                    
+                    <button type="submit" class="btn btn-primary">Cargar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container" id="DownloadTables">
+        <div class="col-md-6">
+            <h4 class="mt-4">Descargar tablas</h4>
+            <br />
+            <div class="col-12 d-flex justify-content-between">
+                <form id="DescargaExistentes" method="post" action="@Url.Action("CompararExistentes", "Excel" )">
+                    @Html.Hidden("cookieValue")
+                    <button type="submit" class="btn btn-success">Descargar encontrados</button>
+                </form>
+
+
+                <form id="DescargaNoexistentes" method="post" action="@Url.Action("CompararNoExistentes", "Excel" )">
+                    @Html.Hidden("cookieValue2")
+                    <button type="submit" class="btn btn-danger" id="btnDescargaNoexistentes">Descargar no encontrados</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            Swal.fire({
+                title: 'Aviso',
+                text: '@TempData["Message"]',
+                icon: '@(TempData["Status"]?.ToString() == "success" ? "success" : "error")',
+                confirmButtonText: 'Aceptar',
+            });
+        });
+        </script>
+    }
+
+    <div id="loading" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <img src="~/Content/Images/Loading1.gif" alt="Cargando..." />
+        </div>
+    </div>
+
+
+
+    @* Aqui comienzan los JS *@
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+
+    <script>
+        function showLoading() {
+            document.getElementById("loading").style.display = "flex";
+        }
+
+        function HideLoading() {
+            document.getElementById("loading").style.display = "none";
+        }
+
+        document.getElementById("upload1").onsubmit = function (event) {
+            showLoading();
+        }
+
+        document.getElementById("buttonFechas").onsubmit = function (event) {
+            showLoading();
+        }
+
+        document.getElementById("buttonExcel").onsubmit = function (event) {
+            showLoading();
+        }
+
+
+        document.getElementById("DescargaExistentes").addEventListener("submit", function (event) {
+            showLoading();
+
+            $('#cookieValue').val(Date.now().toString());
+
+            // Comenzar a verificar la cookie
+            let _tmr = window.setInterval(function () {
+                let _str = 'dlc=' + $('#cookieValue').val();
+                if (document.cookie.indexOf(_str) !== -1) {
+                    // Si la cookie se encuentra, detener el temporizador y ocultar la animación
+                    $('body').removeClass("loading");
+                    window.clearInterval(_tmr);
+                    HideLoading();
+                }
+            }, 200);
+        });
+
+
+        document.getElementById("DescargaNoexistentes").addEventListener("submit", function (event) {
+            showLoading();
+
+            $('#cookieValue2').val(Date.now().toString());
+
+            // Comenzar a verificar la cookie
+            let _tmr = window.setInterval(function () {
+                let _str = 'dlc=' + $('#cookieValue2').val();
+                if (document.cookie.indexOf(_str) !== -1) {
+                    // Si la cookie se encuentra, detener el temporizador y ocultar la animación
+                    $('body').removeClass("loading");
+                    window.clearInterval(_tmr);
+                    HideLoading();
+                }
+            }, 200);
+        });
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+  
+
+</body>
+</html>
+

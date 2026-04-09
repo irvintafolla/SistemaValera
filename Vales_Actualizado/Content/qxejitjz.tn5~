@@ -1,0 +1,65 @@
+﻿body {
+    font-family: Arial, Sans Serif;    
+}
+
+.container {
+    margin-top: auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/*Colores para el nav bar*/
+.navbar-custom {
+    background-color: #e3f2fd;
+    height: 120px; /* Ajusta esto al tamaño deseado del navbar */
+}
+
+/*Color de lo que viene siendo el texto o alguna info que se ponga en el encabezado*/
+.navbar-custom .navbar-brand,
+.navbar-custom .navbar-nav > li > a {
+    color: white;
+}
+
+/*size de la imagen*/
+.navbar-custom .navbar-brand img {
+    max-height: 90px; /* Asegura que la imagen no exceda la altura del navbar */
+    height: 90%; /* Asegura que la imagen se adapte a la altura del navbar */
+    display: block;
+    margin-top: -50px; /* Centra verticalmente la imagen */
+}
+
+#btnCargarr{
+    margin-left: 60%;
+    margin-top: auto;
+}
+
+h4 {
+    font-size: large;
+}
+
+.img-fluid {
+    width: 200px;
+}

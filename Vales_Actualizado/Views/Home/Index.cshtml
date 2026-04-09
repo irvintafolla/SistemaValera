@@ -1,0 +1,81 @@
+﻿@using System.Data
+@{
+    ViewBag.Title = "Sistema Valera";
+}
+
+    <h2 class="text-center" id="titulo">Sistema de valeras</h2>
+    <div class="container" id="upload1">
+        <div class="col-md-6">
+            <h4>Cargar Excel de la valera </h4>
+            <form method="post" action="@Url.Action("Upload", "Home" )" enctype="multipart/form-data">
+                <div class="form-group">
+                    <input type="file" name="files" id="files" class="form-control" value="Selecciona tu archivo" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="btnCargarr">Cargar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="w-25 float-end">
+        <img class="img-fluid" src="~/Content/Images/Facturas.png" />
+    </div>
+
+
+    @*Mantiene el contenido centrado y con margenes adecuados*@
+    <div class="container">
+        @*Crea una fila que contenga los formularios*@
+        <div class="row mt-4">
+            <!-- Formulario de Selección de Rango de Fechas -->
+            @*Divide la fila en 2 columnas iguales de 6 unidades cada una (en un sistema de 12 columnas). Esto hace que ambos formuarios esten uno al lado del otro.*@
+            <div class="col-md-6" id="buttonFechas">
+                <h4>Seleccionar rango de fechas</h4>
+                <form method="post" action="@Url.Action("CreateTempTable", "Home")">
+                    <div class="form-group">
+                        <label for="startDate">Fecha de Inicio:</label>
+                        <input type="date" name="startDate" id="startDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">Fecha Fin:</label>
+                        <input type="date" name="endDate" id="endDate" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning">Cargar rango de fechas</button>
+                </form>
+            </div>
+
+            <!-- Formulario de Carga de Excel -->
+            <div class="col-md-6" id="buttonExcel">
+                <h4>Cargar Excel del banco</h4>
+                <br />
+                <form method="post" action="@Url.Action("UploadExcel", "Home")" enctype="multipart/form-data">
+                    <div class="form-group">                        
+                        <input type="file" name="files" id="files" class="form-control" value="Selecciona tu archivo" accept=".CSV, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" required>
+                    </div>                    
+                    <button type="submit" class="btn btn-secondary">Cargar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="DownloadTables">
+        <div class="col-md-6">
+            <h4 class="mt-4">Descargar Excel final</h4>
+            <div class="buttons-wrapper">
+                <form id="DescargaExistentes" method="post" action="@Url.Action("CompararExistentes", "Home" )">
+                    @Html.Hidden("cookieValue")
+                    <button type="submit" class="btn btn-success" id="btnDescargaExistentes">Con registro</button>
+                </form>
+
+                <form id="DescargaNoexistentes" method="post" action="@Url.Action("CompararNoExistentes", "Home" )">
+                    @Html.Hidden("cookieValue2")
+                    <button type="submit" class="btn btn-danger" id="btnDescargaNoexistentes">sin registro</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+@section scripts
+{
+    <script src="~/Scripts/Proceso.js"></script>
+}    
+  
+  

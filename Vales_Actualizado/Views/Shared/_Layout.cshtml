@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link rel="shortcut icon" type="x-icon" href="~/Content/Images/Iconoshort.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="~/Content/Site.css" />
+</head>
+<body>
+    <nav class="navbar navbar-light navbar-custom">
+        <div class="container d-flex align-items-center">
+            <a class="navbar-brand">
+                <img src="~/Content/Images/logo.png" alt="logo" />
+            </a>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container body-content">
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+
+        @if (TempData["Message"] != null)
+        {
+            <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", function ()
+                {
+                    Swal.fire({
+                    title: 'Aviso',
+                    text: '@TempData["Message"]',
+                    icon: '@(TempData["Status"]?.ToString() == "success" ? "success" : "error")',
+                    confirmButtonText: 'Aceptar',
+                    });
+                });
+            </script>
+        }
+        <div id="loading" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <img src="~/Content/Images/Loading1.gif" alt="Cargando..." />
+            </div>
+        </div>
+
+        @RenderBody()
+        <hr />
+        <footer>
+            <p class="text-center"> <img width="650" height="80" src="~/Content/Images/merge_from_ofoct.png" alt="logo" /> <br /> &copy; @DateTime.Now.Year - Almacenes distribuidores de la frontera</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+        function showLoading() {
+            document.getElementById("loading").style.display = "flex";
+        }
+
+        function HideLoading() {
+            document.getElementById("loading").style.display = "none";
+        }
+    </script>
+</body>
+</html>
